@@ -21,8 +21,11 @@ opposite, small and defined-risk:
   is far under the venue's 25%-of-equity cap.
 - Entry discipline: wings (long legs) are bought before the short legs are
   sold, so the book is never naked. A crypto leg is only sent while its
-  Deribit quoted spread is at most 9% of mid (the venue refuses over 10%
-  and surcharges over 5%); a refused leg is retried on later cycles.
+  Deribit quoted spread is at most 9.5% of mid (the venue refuses over 10%
+  and surcharges over 5%; far wings routinely quote 9-10% wide, and a
+  refused order is not an accepted order, so the gate sits just inside
+  the venue limit rather than leaving the book unopened for hours).
+  A refused leg is retried on later cycles.
 - Risk guards: a spread is closed if spot trades through its short strike;
   the whole book flattens at +0.6% (lock the theta, sit in cash) or -0.8%
   equity, and in any case from 2027-01-04T19:30Z, ahead of the
@@ -57,6 +60,7 @@ FLATTEN_EQUITY = 99_200.0
 FLATTEN_AT = datetime(2027, 1, 4, 19, 30, tzinfo=timezone.utc)
 END_AT = datetime(2027, 1, 5, 0, 0, tzinfo=timezone.utc)
 MAX_ATTEMPTS_PER_LEG = 40
+MAX_SPREAD_FRAC = 0.095  # venue refuses option orders over 10% of mid
 UA = "cakra-theta-desk/1.0 (Mozilla/5.0 compatible)"
 
 # Listed 8 Jan 2027 Deribit USDC strikes (checked against Deribit's public
@@ -255,7 +259,7 @@ def open_leg(state, leg, pos):
             return False
         bid, ask = quote
         mid = (bid + ask) / 2
-        if mid > 0 and (ask - bid) / mid > 0.09:
+        if mid > 0 and (ask - bid) / mid > MAX_SPREAD_FRAC:
             log(f"{key}: spread {(ask-bid)/mid:.1%} of mid too wide; deferring")
             return False
     state["legs"].setdefault(key, {})["attempts"] = attempts + 1

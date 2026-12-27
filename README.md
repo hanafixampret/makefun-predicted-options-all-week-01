@@ -30,7 +30,7 @@ volatility instead — small, far away, and defined-risk:
   once. One order is far under the venue's 25%-of-equity cap.
 - **Entry discipline:** wings are bought before shorts are sold, so the
   book is never naked. A crypto leg is only sent while its Deribit quoted
-  spread is at most 9% of mid (the venue refuses over 10% and surcharges
+  spread is at most 9.5% of mid (the venue refuses over 10% and surcharges
   over 5%); refused legs retry on later cycles. US legs only trade inside
   the regular NYSE session.
 - **Risk guards:** a spread closes if spot trades through its short

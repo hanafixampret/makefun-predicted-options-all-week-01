@@ -8,7 +8,7 @@
   SPY listed options expiring 15 Jan 2027 (NYSE regular session only).
   Short strikes ~11–13% (crypto) / 5.5% (SPY) from spot at entry, long
   wings cap every spread, wings bought before shorts are sold, crypto
-  legs only while the Deribit spread is ≤9% of mid, breach stops per
+  legs only while the Deribit spread is ≤9.5% of mid, breach stops per
   spread, whole-book flatten at +0.6% / −0.8% equity or
   2027-01-04T19:30Z. Orders tagged `mf1.<commit8>.<n>`, persistent seq
   in a gitignored state file, saved before each send.
