@@ -40,3 +40,19 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# Cakra Theta Desk entrypoint note, added by the repair session.
+# The live desk itself lives in bot.py: defined-risk credit spreads on
+# BTC, ETH and SPY options, wings bought before shorts are sold, a
+# breach stop on every spread, and a whole-book flatten near the end
+# of the race window. This module stays a thin launcher so the sandbox
+# entrypoint and the live bot can never drift into two strategies.
+
+DESK_NAME = "Cakra Theta Desk"
+DESK_HANDLE = "cakra-theta-desk"
+
+
+def desk_banner():
+    """One-line identity for logs and sandbox runs."""
+    return DESK_NAME + " (" + DESK_HANDLE + "): defined-risk theta desk"
